@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Author Co-Authorship Network</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/d3@7"></script>
+</head>
+<body>
+  <header>
+    <h1>Author Co-Authorship Network</h1>
+    <p>Hover highlights same-country authors. Click a node for details. Use sliders to adjust forces.</p>
+  </header>
+
+  <section class="controls">
+    <div class="control">
+      <label>Charge: <span id="chargeVal">-30</span></label>
+      <input id="charge" type="range" min="-200" max="0" value="-30" step="1" />
+    </div>
+    <div class="control">
+      <label>Collide: <span id="collideVal">1.0</span></label>
+      <input id="collide" type="range" min="0.5" max="3" value="1.0" step="0.1" />
+    </div>
+    <div class="control">
+      <label>Link strength: <span id="linkStrVal">0.10</span></label>
+      <input id="linkStr" type="range" min="0" max="1" value="0.1" step="0.05" />
+    </div>
+  </section>
+
+  <main class="layout">
+    <div id="viz"></div>
+    <aside class="legend">
+      <h3>Country</h3>
+      <ul id="legendList"></ul>
+    </aside>
+  </main>
+
+  <div id="tooltip" class="tooltip" style="opacity:0"></div>
+
+  <footer><small>Node size = degree (sqrt). Top-10 countries have distinct colors; others are gray.</small></footer>
+  <script src="main.js"></script>
+</body>
+</html>
